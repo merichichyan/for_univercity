@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /m/
+Disallow: /account
+Disallow: /admin
+Disallow: /checkout
+Sitemap: https://giftdetective.example/sitemap.xml

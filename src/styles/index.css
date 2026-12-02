@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "@fontsource/libre-caslon-display/400.css";
+@import "@fontsource-variable/hanken-grotesk";
+
+/*
+  Gift Detective design tokens
+  Paper ivory base, linen neutrals, aubergine ink, muted lavender as the
+  signature "investigation" colour, terracotta reserved for primary action.
+  Structural motif: dashed fold lines and a single die-cut notch.
+*/
+@theme {
+  --color-paper: #FBF8F3;
+  --color-cream: #F3EDE3;
+  --color-linen: #E5D9C6;
+  --color-sand: #CDBDA5;
+  --color-ink: #2E2A33;
+  --color-ink-soft: #5D5664;
+  --color-ink-faint: #8C8590;
+  --color-lavender: #9C8FBF;
+  --color-lavender-deep: #6F6396;
+  --color-mist: #E9E5F2;
+  --color-terracotta: #B4593F;
+  --color-terracotta-deep: #964530;
+  --color-blush: #F1DCD2;
+  --color-success: #4F7A5A;
+  --color-danger: #A33A2E;
+
+  --font-display: "Libre Caslon Display", "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-mist); color: var(--color-ink); }
+  :focus-visible {
+    outline: 2px solid var(--color-lavender-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  /* Dashed fold line — the site's divider and border device */
+  .fold-line {
+    background-image: linear-gradient(to right, var(--color-sand) 55%, transparent 0);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+    height: 1px;
+  }
+  .fold-border {
+    border: 1px dashed var(--color-sand);
+  }
+  /* One die-cut notch in the top-right corner, used on the hero panel and key cards */
+  .die-cut {
+    clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
+  }
+  .die-cut-sm {
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  }
+  .paper-grain {
+    background-image:
+      radial-gradient(rgba(46, 42, 51, 0.035) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+  .input-base {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-linen);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 0.975rem;
+    color: var(--color-ink);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .input-base::placeholder { color: var(--color-ink-faint); }
+  .input-base:focus {
+    outline: none;
+    border-color: var(--color-lavender);
+    box-shadow: 0 0 0 4px rgba(156, 143, 191, 0.18);
+  }
+  .input-base[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+
+/* Hero: one orchestrated load moment */
+@keyframes lid-lift {
+  0% { transform: translate(0, 46px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(-7deg); }
+}
+@keyframes rise-in {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes unfold {
+  0% { opacity: 0; transform: scale(.85) rotate(-6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-6px) rotate(var(--r, 0deg)); }
+}
+@keyframes typing {
+  0%, 80%, 100% { opacity: .25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes envelope-open {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(180deg); }
+}
+@keyframes letter-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(-38%); opacity: 1; }
+}
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+.anim-lid { transform-box: fill-box; transform-origin: 0% 100%; animation: lid-lift 1.4s var(--ease-paper) .35s both; }
+.anim-rise { animation: rise-in .9s var(--ease-paper) both; }
+.anim-unfold { transform-box: fill-box; transform-origin: 50% 100%; animation: unfold 1s var(--ease-paper) both; }
+.anim-drift { transform-box: fill-box; animation: drift 6s ease-in-out infinite; }
+.anim-fade { animation: fade-in .6s ease both; }
+.typing-dot { animation: typing 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* Printable QR card */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; }
+  .no-print { display: none !important; }
+}
